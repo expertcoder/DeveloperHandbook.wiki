@@ -19,3 +19,35 @@ ls -la
 ````
 
 You should see a ````.git```` folder there. If there is not a ````.git```` folder, then this means that composer has simply downloaded file from the library Git repo, we want composer to clone the repo instead (That way we can push back to the repo)
+
+If no ````.git```` folder please try
+````
+./composer.phar update realtyhub/invoice-painter-bundle --prefer-source
+````
+For more info: [http://moquet.net/blog/5-features-about-composer-php/](http://moquet.net/blog/5-features-about-composer-php/)
+
+
+Once you have the git project working and checkout, try
+
+````
+#Make sure you are in the directory of the library in the vendors folder
+cd vendors/realtyhub/invoice-painter-bundle
+git status
+git branch
+````
+
+This will display some information. If it states that the head is detached, you can try:
+
+````
+git push --set-upstream origin realtyhub
+````
+
+
+You might experience more problems when attempting to push, such as "Please make sure you have the correct access rights and the repository exists.".
+
+I got around this by using ssh aliasing (think ~/.ssh/config ) and then:
+````
+git push git@realtyhub-github:realtyhub/InvoicePainterBundle.git master:master
+#realtyhub-github is an ssh alias
+````
+For more info: [http://stackoverflow.com/questions/15551409/how-to-change-git-ssh-user-for-a-remote-push-temporarily](http://stackoverflow.com/questions/15551409/how-to-change-git-ssh-user-for-a-remote-push-temporarily)
