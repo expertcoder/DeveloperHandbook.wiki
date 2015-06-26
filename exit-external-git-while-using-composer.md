@@ -45,9 +45,22 @@ git push --set-upstream origin realtyhub
 
 You might experience more problems when attempting to push, such as "Please make sure you have the correct access rights and the repository exists.".
 
-I got around this by using ssh aliasing (think ~/.ssh/config ) and then:
+I got around this by using ssh aliasing (think ~/.ssh/config ). SSH aliasing is beyond the scope of this article, but a quick overview:
 ````
-git push git@realtyhub-github:realtyhub/InvoicePainterBundle.git master:master
-#realtyhub-github is an ssh alias
+#~/.ssh/config
+Host github-realtyhub
+  User git
+  Hostname github.com
+  PreferredAuthentications publickey
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/github-realtyhub
 ````
+
+Once you have SSH aliasing setup, you can try something like:
+
+````
+git push git@github-realtyhub:realtyhub/InvoicePainterBundle.git master:master
+# "realtyhub-github" is the ssh alias found in ~/.ssh/config
+````
+
 For more info: [http://stackoverflow.com/questions/15551409/how-to-change-git-ssh-user-for-a-remote-push-temporarily](http://stackoverflow.com/questions/15551409/how-to-change-git-ssh-user-for-a-remote-push-temporarily)
