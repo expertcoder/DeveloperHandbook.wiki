@@ -64,3 +64,7 @@ git push git@github-realtyhub:realtyhub/InvoicePainterBundle.git master:master
 ````
 
 For more info: [http://stackoverflow.com/questions/15551409/how-to-change-git-ssh-user-for-a-remote-push-temporarily](http://stackoverflow.com/questions/15551409/how-to-change-git-ssh-user-for-a-remote-push-temporarily)
+
+###Gotcha
+
+After editing your external library, don't forget to run composer update on your main project, otherwise composer.lock will be pointing to an older version of your library.
