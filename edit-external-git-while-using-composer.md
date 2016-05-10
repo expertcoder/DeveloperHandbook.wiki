@@ -63,6 +63,8 @@ git push git@github-realtyhub:realtyhub/InvoicePainterBundle.git master:master
 # "realtyhub-github" is the ssh alias found in ~/.ssh/config
 ````
 
+Or, you should be able to change things so git is pushing via the SSH Alias by following instructions here https://help.github.com/articles/changing-a-remote-s-url/#switching-remote-urls-from-ssh-to-https
+
 For more info: [http://stackoverflow.com/questions/15551409/how-to-change-git-ssh-user-for-a-remote-push-temporarily](http://stackoverflow.com/questions/15551409/how-to-change-git-ssh-user-for-a-remote-push-temporarily)
 
 ###Gotcha
