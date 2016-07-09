@@ -1,3 +1,4 @@
+* NOTE: using SSH aliasing here
 * Create new Bitbucket Repo
 * Clone the Github Repo ````git clone git@github-expertcoder:expertcoder/symcore-skeleton.git api````
 * change to repository folder
